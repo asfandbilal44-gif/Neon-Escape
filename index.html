@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080719">
+    <title>Neon Escape | Arcade Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <a class="brand" href="#">NEON<span>ESCAPE</span></a>
+            <div class="top-label">2D ARCADE ADVENTURE</div>
+            <div class="best-score">BEST <strong id="bestScore">0</strong></div>
+        </header>
+
+        <section class="game-panel">
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">WELCOME TO THE FUTURE</p>
+                    <h1>Escape the <span>Neon Zone.</span></h1>
+                </div>
+                <div class="score-box">
+                    <small>YOUR SCORE</small>
+                    <strong id="score">0</strong>
+                </div>
+            </div>
+
+            <div class="game-frame">
+                <canvas id="gameCanvas" width="900" height="506"></canvas>
+
+                <div class="game-overlay" id="overlay">
+                    <div class="menu-card">
+                        <div class="game-icon">✦</div>
+                        <p class="eyebrow">ARCADE CHALLENGE</p>
+                        <h2 id="overlayTitle">NEON ESCAPE</h2>
+                        <p id="overlayText">
+                            Fly through the neon world. Avoid obstacles.
+                            Beat your highest score!
+                        </p>
+                        <button id="startBtn">START GAME <span>→</span></button>
+                        <small>SPACE / CLICK / TAP TO FLY</small>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="game-footer">
+                <div><span class="live-dot"></span> ARCADE MODE</div>
+                <div>SPACE / MOUSE / TOUCH <span class="separator">•</span> FLY</div>
+                <div class="game-actions">
+    <button id="soundBtn" aria-label="Toggle sound" aria-pressed="true">♫ SOUND ON</button>
+    <button id="restartBtn">↻ RESTART</button>
+</div>
+            </footer>
+        </section>
+
+        <section class="info-grid">
+            <article class="info-card">
+                <span class="info-icon">⌨</span>
+                <div><strong>Easy Controls</strong><p>Simple keyboard and mouse gameplay.</p></div>
+            </article>
+            <article class="info-card">
+                <span class="info-icon">⚡</span>
+                <div><strong>Increasing Challenge</strong><p>Difficulty rises as you progress.</p></div>
+            </article>
+            <article class="info-card">
+                <span class="info-icon">🏆</span>
+                <div><strong>Beat Your Record</strong><p>Keep improving your high score.</p></div>
+            </article>
+        </section>
+
+        <footer class="copyright">NEON ESCAPE © 2026 · MADE FOR ARCADE LOVERS</footer>
+    </main>
+    <script src="js/game.js"></script>
+</body>
+</html>
+

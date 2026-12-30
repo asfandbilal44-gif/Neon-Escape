@@ -1,0 +1,387 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080719;
+    --panel: #11102a;
+    --cyan: #00eaff;
+    --purple: #963cff;
+    --text: #f5f3ff;
+    --muted: #9391b0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 40%, #21104b 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.app {
+    width: min(1100px, 94%);
+    margin: auto;
+    padding: 28px 0 20px;
+}
+
+.topbar {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292442;
+    margin-bottom: 35px;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand span { color: var(--cyan); }
+
+.top-label, .best-score {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.best-score strong {
+    color: var(--cyan);
+    margin-left: 8px;
+    font-size: 16px;
+}
+
+.game-panel {
+    padding: 25px;
+    background: linear-gradient(145deg, #17132e, #0e0c21);
+    border: 1px solid #39305e;
+    border-radius: 18px;
+    box-shadow: 0 20px 70px #0007, 0 0 35px #8338ff13;
+}
+
+.game-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(23px, 4vw, 35px);
+    margin: 8px 0 0;
+}
+
+h1 span {
+    color: var(--cyan);
+}
+
+.score-box {
+    text-align: right;
+}
+
+.score-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.score-box strong {
+    font: 700 30px 'Orbitron', sans-serif;
+    color: var(--cyan);
+}
+
+.game-frame {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #853bff;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #873dff38;
+    background: #100c29;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 900 / 506;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #080719a8;
+    backdrop-filter: blur(5px);
+    padding: 15px;
+}
+
+.menu-card {
+    width: min(380px, 95%);
+    text-align: center;
+    padding: 25px;
+    border: 1px solid #7042a6;
+    border-radius: 16px;
+    background: #17112cdd;
+    box-shadow: 0 0 35px #8b36ff25;
+}
+
+.game-icon {
+    font-size: 35px;
+    color: var(--cyan);
+    text-shadow: 0 0 20px var(--cyan);
+}
+
+.menu-card h2 {
+    font: 800 clamp(22px, 4vw, 32px) 'Orbitron', sans-serif;
+    color: var(--cyan);
+    margin: 12px 0;
+}
+
+.menu-card p:not(.eyebrow) {
+    color: #b7b4d0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#startBtn {
+    width: 100%;
+    margin: 14px 0;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #7436e9, #00bfe5);
+    color: white;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#startBtn:hover { transform: translateY(-2px); filter: brightness(1.15); }
+#startBtn span { margin-left: 12px; }
+
+.menu-card > small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 2px 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    gap: 10px;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00efaa;
+    box-shadow: 0 0 10px #00efaa;
+    margin-right: 6px;
+}
+
+#restartBtn {
+    background: #292043;
+    border: 1px solid #49376b;
+    color: white;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid #292442;
+    border-radius: 10px;
+    background: #111024;
+}
+
+.info-icon { font-size: 24px; color: var(--cyan); }
+.info-card strong { font-size: 12px; }
+.info-card p { font-size: 10px; color: var(--muted); line-height: 1.5; margin-bottom: 0; }
+
+.copyright {
+    text-align: center;
+    margin-top: 27px;
+    color: #716d8d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 650px) {
+    .app { width: 96%; padding-top: 12px; }
+    .top-label { display: none; }
+    .game-panel { padding: 12px; }
+    .game-heading { margin-bottom: 12px; }
+    .game-footer { font-size: 8px; flex-wrap: wrap; }
+    .info-grid { grid-template-columns: 1fr; gap: 8px; }
+    .menu-card { padding: 12px; }
+    .menu-card h2 { font-size: 20px; }
+    .menu-card p:not(.eyebrow) { font-size: 11px; margin: 5px 0; }
+    .game-icon { font-size: 24px; }
+    .copyright { font-size: 8px; }
+}
+
+/* =================================
+   STEP 4 - AUDIO CONTROL & POLISH
+================================= */
+
+.game-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#soundBtn {
+    background: #191b3c;
+    border: 1px solid #00bfe5;
+    color: #00eaff;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#soundBtn:hover,
+#restartBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px #00eaff44;
+}
+
+#soundBtn.muted {
+    border-color: #716d8d;
+    color: #9391b0;
+}
+
+button:focus-visible {
+    outline: 2px solid #00eaff;
+    outline-offset: 4px;
+}
+
+.game-frame {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+@media (max-width: 480px) {
+    .game-actions {
+        gap: 5px;
+    }
+
+    #soundBtn,
+    #restartBtn {
+        padding: 7px;
+        font-size: 9px;
+    }
+}
+
+
+/* ==========================================
+   STEP 5.2 - NEON VISUAL POLISH
+========================================== */
+
+.game-frame {
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.game-frame canvas {
+    display: block;
+    animation: neonCanvasGlow 4s ease-in-out infinite alternate;
+}
+
+.menu-card {
+    animation: menuEntrance .65s ease both;
+}
+
+.game-icon {
+    animation: iconFloat 2.5s ease-in-out infinite;
+}
+
+#startBtn,
+#restartBtn {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#startBtn:hover,
+#restartBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(0, 234, 255, .35);
+}
+
+@keyframes neonCanvasGlow {
+    from {
+        box-shadow: inset 0 0 12px rgba(0, 234, 255, .08);
+    }
+    to {
+        box-shadow: inset 0 0 24px rgba(150, 65, 255, .20);
+    }
+}
+
+@keyframes menuEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-frame canvas,
+    .menu-card,
+    .game-icon {
+        animation: none;
+    }
+
+    #startBtn,
+    #restartBtn {
+        transition: none;
+    }
+}
